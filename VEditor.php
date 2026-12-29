@@ -447,14 +447,14 @@ class VEditorPlugin extends MantisFormattingPlugin
         $darkMode = config_get('plugin_MantisBTModernDarkTheme_enabled', 0);
 
         echo '<wysiwyg id="configTinyMCE" ';
-        echo 'data-lang="' . $config['lang'] . '" ';
+        echo 'data-lang="' . htmlspecialchars((string) $config['lang']) . '" ';
         echo 'data-plugins="' . htmlspecialchars($config['plugins']) . '" ';
         echo 'data-toolbar="' . htmlspecialchars($config['toolbar']) . '" ';
         echo 'data-menubar="' . htmlspecialchars($config['menubar']) . '" ';
-        echo 'data-height="' . $config['height'] . '" ';
-        echo 'data-pasteimages="' . $config['pasteimages'] . '" ';
-        echo 'data-pastetext="' . $config['pastetext'] . '" ';
-        echo 'data-dark="' . $darkMode . '"';
+        echo 'data-height="' . htmlspecialchars((string) $config['height']) . '" ';
+        echo 'data-pasteimages="' . htmlspecialchars((string) $config['pasteimages']) . '" ';
+        echo 'data-pastetext="' . htmlspecialchars((string) $config['pastetext']) . '" ';
+        echo 'data-dark="' . htmlspecialchars((string) $darkMode) . '"';
         echo '</wysiwyg>';
 
         $jsPath = plugin_file('js/VEditor.js');
@@ -517,6 +517,8 @@ class VEditorPlugin extends MantisFormattingPlugin
      */
     public function loadWysiwyg(string $event): void
     {
+        # bold font face, needed by every reader, not only by those who may use the editor
+        echo '<link rel="stylesheet" type="text/css" href="' . plugin_file('veditor.css') . '&KEY=' . md5(filemtime(plugin_file_path('veditor.css'))) . '" />';
         if ($this->isEditorAllowed()) {
             $expectedHash = md5(filemtime(plugin_file_path('js/tinymce/tinymce.min.js')));
             echo '<script src="' . plugin_file('js/tinymce/tinymce.min.js') . '&KEY=' . $expectedHash . '" referrerpolicy="origin"></script>';

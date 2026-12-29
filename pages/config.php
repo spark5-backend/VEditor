@@ -43,7 +43,7 @@ $t_html_disable_str = plugin_config_get('html_disable_str');
 	<div class="form-container">
 
 		<form id="veditor-config-form" action="<?php echo plugin_page('config_edit') ?>" method="post">
-			<?php echo form_security_field('plugin_Veditor_config_edit') ?>
+			<?php echo form_security_field('plugin_veditor_config_edit') ?>
 
 			<div class="widget-box widget-color-blue2">
 				<div class="widget-header widget-header-small">
